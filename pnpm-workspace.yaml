@@ -1,0 +1,3 @@
+# core-js only prints a banner on install; newer pnpm fails on unapproved build scripts.
+allowBuilds:
+  core-js: false
