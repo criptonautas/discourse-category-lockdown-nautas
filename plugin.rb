@@ -74,7 +74,10 @@ after_initialize do
   end
 
   register_category_custom_field_type("lockdown_whisper_replies", :boolean)
-  ::Site.preloaded_category_custom_fields << "lockdown_whisper_replies"
+  # Core raises on reading a category custom field that topic lists did not preload.
+  %w[lockdown_enabled lockdown_allowed_groups lockdown_whisper_replies].each do |field|
+    register_preloaded_category_custom_fields(field)
+  end
 
   # The composer mirrors the replied-to post's whisper state, so it needs to know
   # which categories whisper by default in order to keep the reply UI ordinary.
